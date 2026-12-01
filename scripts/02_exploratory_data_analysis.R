@@ -216,6 +216,102 @@ axis(1, at = 1:3, labels = cellularity_labels, tick = FALSE)
 
 dev.off()
 
+# Save one figure that compares ESR1 across all five categorical predictors.
+png(
+  filename = file.path("figures", "esr1_categorical_boxplots.png"),
+  width = 1800,
+  height = 1200,
+  res = 150
+)
+
+# Arrange the five boxplots in a two-row layout.
+par(
+  mfrow = c(2, 3),
+  mar = c(4.5, 4, 2.5, 1),
+  oma = c(0, 0, 3, 0)
+)
+
+boxplot(
+  ESR1_expression ~ ER_IHC,
+  data = model_data,
+  main = "ER Status (IHC)",
+  xlab = "ER status",
+  ylab = "ESR1 expression (log2 intensity)",
+  xaxt = "n",
+  col = c("lightgray", "lightblue"),
+  cex.lab = 0.8,
+  cex.main = 0.9
+)
+axis(1, at = 1:2, labels = er_labels, tick = FALSE, cex.axis = 0.75)
+
+boxplot(
+  ESR1_expression ~ PR_STATUS,
+  data = model_data,
+  main = "PR Status",
+  xlab = "PR status",
+  ylab = "ESR1 expression (log2 intensity)",
+  xaxt = "n",
+  col = c("lightgray", "lightblue"),
+  cex.lab = 0.8,
+  cex.main = 0.9
+)
+axis(1, at = 1:2, labels = pr_labels, tick = FALSE, cex.axis = 0.75)
+
+boxplot(
+  ESR1_expression ~ HER2_STATUS,
+  data = model_data,
+  main = "HER2 Status",
+  xlab = "HER2 status",
+  ylab = "ESR1 expression (log2 intensity)",
+  xaxt = "n",
+  col = c("lightgray", "lightblue"),
+  cex.lab = 0.8,
+  cex.main = 0.9
+)
+axis(1, at = 1:2, labels = her2_labels, tick = FALSE, cex.axis = 0.75)
+
+boxplot(
+  ESR1_expression ~ GRADE,
+  data = model_data,
+  main = "Tumor Grade",
+  xlab = "Grade",
+  ylab = "ESR1 expression (log2 intensity)",
+  xaxt = "n",
+  col = c("lightgray", "lightblue", "lightpink"),
+  cex.lab = 0.8,
+  cex.main = 0.9
+)
+axis(1, at = 1:3, labels = grade_labels, tick = FALSE, cex.axis = 0.75)
+
+boxplot(
+  ESR1_expression ~ CELLULARITY,
+  data = model_data,
+  main = "Tumor Cellularity",
+  xlab = "Cellularity",
+  ylab = "ESR1 expression (log2 intensity)",
+  xaxt = "n",
+  col = c("lightgray", "lightblue", "lightpink"),
+  cex.lab = 0.8,
+  cex.main = 0.9
+)
+axis(1, at = 1:3, labels = cellularity_labels, tick = FALSE, cex.axis = 0.75)
+
+# Use the last panel to note the sample size for these comparisons.
+plot.new()
+text(
+  0.5, 0.6,
+  "All five comparisons use\n1,743 complete cases",
+  cex = 1
+)
+
+mtext(
+  "ESR1 Expression by Categorical Predictor",
+  outer = TRUE,
+  cex = 1.1
+)
+
+dev.off()
+
 # Save a scatterplot of ESR1 expression by age at diagnosis.
 png(
   filename = file.path("figures", "esr1_by_age.png"),
@@ -275,6 +371,62 @@ plot(
   pch = 16,
   cex = 0.5,
   col = "steelblue"
+)
+
+dev.off()
+
+# Save one figure with the three numeric-predictor scatterplots.
+png(
+  filename = file.path("figures", "esr1_numeric_scatterplots.png"),
+  width = 1800,
+  height = 750,
+  res = 150
+)
+
+# Arrange the scatterplots in one row for comparison.
+par(
+  mfrow = c(1, 3),
+  mar = c(4.5, 4, 3, 1),
+  oma = c(0, 0, 2.5, 0)
+)
+
+plot(
+  ESR1_expression ~ AGE_AT_DIAGNOSIS,
+  data = model_data,
+  main = "By Age at Diagnosis",
+  xlab = "Age at diagnosis",
+  ylab = "ESR1 expression (log2 intensity)",
+  pch = 16,
+  cex = 0.5,
+  col = "steelblue"
+)
+
+plot(
+  ESR1_expression ~ TUMOR_SIZE,
+  data = model_data,
+  main = "By Tumor Size",
+  xlab = "Tumor size",
+  ylab = "ESR1 expression (log2 intensity)",
+  pch = 16,
+  cex = 0.5,
+  col = "steelblue"
+)
+
+plot(
+  ESR1_expression ~ LYMPH_NODES_EXAMINED_POSITIVE,
+  data = model_data,
+  main = "By Positive Lymph-Node Count",
+  xlab = "Positive lymph-node count",
+  ylab = "ESR1 expression (log2 intensity)",
+  pch = 16,
+  cex = 0.5,
+  col = "steelblue"
+)
+
+mtext(
+  "ESR1 Expression by Numeric Predictor",
+  outer = TRUE,
+  cex = 1.1
 )
 
 dev.off()
