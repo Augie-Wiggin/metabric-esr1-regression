@@ -1,4 +1,3 @@
-# metabric-esr1-regression
 # ESR1 Expression in METABRIC Breast Cancer Data
 
 A reproducible R analysis of how ESR1 mRNA expression is associated with estrogen-receptor status and selected clinical and tumor characteristics in the METABRIC breast cancer cohort.
@@ -23,11 +22,11 @@ ESR1 mRNA expression and ER_IHC are related but different measurements: one meas
 
 Run the five R scripts in numerical order from the repository root:
 
-1. 01_import_and_validate.R reads the clinical and expression files, checks identifiers and missingness, extracts ESR1 expression, joins the data, and saves the joined and complete-case datasets.
-2. 02_exploratory_data_analysis.R summarizes the data and creates figures showing ESR1 expression distributions and relationships with selected predictors.
-3. 03_model_fitting_and_selection.R fits the full reference regression, applies backward AIC selection, and fits LASSO.
-4. 04_cross_validation.R compares the three approaches using the same ten outer folds. AIC selection and LASSO tuning are carried out within each training fold before predicting the held-out fold.
-5. 05_diagnostics_and_results.R creates diagnostic plots and reviews residual assumptions, influential observations, confidence intervals, and multicollinearity for the AIC-selected model.
+01_import_and_validate.R reads the clinical and expression files, checks identifiers and missingness, extracts ESR1 expression, joins the data, and saves the joined and complete-case datasets.
+02_exploratory_data_analysis.R summarizes the data and creates figures showing ESR1 expression distributions and relationships with selected predictors.
+03_model_fitting_and_selection.R fits the full reference regression, applies backward AIC selection, and fits LASSO.
+04_cross_validation.R compares the three approaches using the same ten outer folds. AIC selection and LASSO tuning are carried out within each training fold before predicting the held-out fold.
+05_diagnostics_and_results.R creates diagnostic plots and reviews residual assumptions, influential observations, confidence intervals, and multicollinearity for the AIC-selected model.
 
 ## Reproducing the analysis
 
@@ -71,7 +70,6 @@ Run Script 1 only after placing the three source files in data/raw/. Each later 
 
 The repository tracks the analysis scripts and figures. The raw source data and processed RDS files are local-only and are not committed.
 ~~~text
-.
 ├── figures/                         # EDA, LASSO, and diagnostic figures
 ├── scripts/                         # Five analysis scripts, run in order
 ├── metabric-esr1-regression.Rproj   # RStudio project file
